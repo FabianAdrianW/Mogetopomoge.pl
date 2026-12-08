@@ -521,3 +521,14 @@ footer{padding:56px var(--edge) calc(40px + env(safe-area-inset-bottom,0px))}
 .tile-cap span{color:var(--fg);font-weight:500}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.win,.tile-panel{background:rgba(20,24,36,.96)}}
 @media (max-width:980px){.cs-bar{margin:10px 12px 0;padding-left:16px}.cs-name{font-size:14px}.cs-bar .rbtn{display:none}}
+
+/* ---------- case mieści się w kadrze (desktop): bez przewijania całej warstwy ---------- */
+@media (min-width:981px){
+  .cs-item{overflow:hidden;grid-template-rows:minmax(0,1fr);padding-bottom:clamp(14px,1.8vh,24px)}
+  .cs-view,.win{min-height:0;height:100%}
+  .win-view{min-height:0}
+  .cs-side{max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;gap:clamp(10px,1.8vh,20px);padding:clamp(18px,2.6vh,30px) clamp(20px,2vw,30px)}
+  .cs-side h2{font-size:clamp(24px,min(2.2vw,4.4vh),40px)}
+  .tri div{padding:clamp(8px,1.4vh,14px) 0}
+  .tri dd{font-size:clamp(15px,1.9vh,17px)}
+}
