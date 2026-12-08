@@ -25,7 +25,7 @@ P = [
   dict(
     slug="nasza-tattoo", key="tattoo", name="NASZA Tattoo Shop", short="NASZA Tattoo Shop",
     kind="Studio tatuażu", place="Wrocław", status=WIP, links=[], home="l",
-    alt="NASZA Tattoo Shop: ciemna strona studia z hasłem Twój wzór. Nasze miejsce.",
+    alt="NASZA Tattoo Shop: galeria prac z filtrami po stylu, miejscu na ciele i artyście",
     teaser="Kamienica z wysokimi sufitami i dziesięcioro artystów. Każdy ma swoją podstronę z kolażem prac, a galerię filtrujesz po stylu albo po osobie. Studio samo dodaje zdjęcia w prostym panelu.",
     start="Do studia nie przychodzi się po „tatuaż”, tylko do konkretnej osoby. W NASZA Tattoo Shop pracuje dziesięcioro artystów, każdy w innym stylu, do tego goście z innych studiów i makijaż permanentny. Strona musiała pomóc wybrać, do kogo napisać.",
     did="Brand book i moodboard, potem strona z <strong>20 podstronami</strong>. Każdy artysta ma profil z kolażem prac. Galeria pokazuje wszystkie prace w mozaice na całą szerokość, z filtrami po stylu, miejscu na ciele i artyście. Doszły vouchery z podglądem karty, strona gości, makijaż permanentny i FAQ z wyszukiwarką. Formularz „Opisz swój pomysł” trafia do studia, które dobiera osobę.",

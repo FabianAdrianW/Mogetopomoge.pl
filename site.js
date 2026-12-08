@@ -149,10 +149,10 @@
     var cv = d.getElementById('swarm'); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), W = 0, H = 0, P = [];
     var mouse = {x:0, y:0, on:false}, running = false, raf = 0, t0 = performance.now(), sy = scrollY;
-    function count(){ return Math.round(Math.min(fine ? 560 : 180, W*H / (fine ? 2300 : 2600))); }
+    function count(){ return Math.round(Math.min(fine ? 300 : 110, W*H / (fine ? 4200 : 4600))); }
     function mk(){
       return {hx:Math.random(), hy:Math.random(), x:0, y:0, vx:0, vy:0, depth:.06 + Math.random()*.22,
-        s: Math.random()<.12 ? 2.4 : 1.2 + Math.random()*1.1, a: .1 + Math.random()*.34, blue: Math.random()<.2,
+        s: Math.random()<.12 ? 2.4 : 1.2 + Math.random()*1.1, a: .06 + Math.random()*.22, blue: Math.random()<.2,
         ph: Math.random()*6.283, r0: 46 + Math.random()*110, dir: Math.random()<.5?-1:1, sp: .35 + Math.random()*.7};
     }
     function home(p, t){

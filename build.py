@@ -32,11 +32,17 @@ def ext_links(p, ev_prefix):
     return "".join(out)
 
 
+def img(k, alt, sizes, cls="", eager=False):
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="/img/{k}.webp" srcset="/img/{k}.webp 1440w, /img/{k}@2x.webp 2880w" sizes="{sizes}" '
+            f'alt="{escape(alt)}" width="1440" height="900"{"" if eager else " loading=\"lazy\""} decoding="async">')
+
+
 def duo(cls=""):
     a, b = BY["amflowers"], "malgorzata"
     return (f'<div class="duo {cls}" style="--pos:50%">'
-            f'<img src="/img/amflowers.webp" alt="{escape(a["alt"])}" width="1440" height="900" loading="lazy">'
-            f'<img class="duo-b" src="/img/{b}.webp" alt="Kwiaciarnia Małgorzata: jasna strona z pastelowym bukietem i przyciskiem przejścia do AM Flowers" width="1440" height="900" loading="lazy">'
+            + img("amflowers", a["alt"], "(min-width:981px) 70vw, 100vw")
+            + img(b, "Kwiaciarnia Małgorzata: jasna strona z pastelowym bukietem i przyciskiem przejścia do AM Flowers", "(min-width:981px) 70vw, 100vw", "duo-b") +
             '<span class="duo-tag l">Kwiaciarnia Małgorzata</span><span class="duo-tag r">AM Flowers</span>'
             '<span class="duo-line" aria-hidden="true"><span class="duo-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>'
             '<input class="duo-range" type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby przejść od Kwiaciarni Małgorzata do AM Flowers"></div>')
@@ -49,11 +55,11 @@ def home_card(p, i):
     if p.get("duo"):
         media = f'<div class="pj-media rv-clip">{duo()}</div>'
     else:
-        swap = f'<img class="swap-b" src="/img/{p["key"]}.webp" alt="" width="1440" height="900" loading="lazy">' if p.get("swap") else ""
+        swap = img(p["key"], "", "(min-width:981px) 55vw, 100vw", "swap-b") if p.get("swap") else ""
         first = p.get("swap") or p["key"]
         reveal = {"l": "rv-l", "r": "rv-r"}.get(lay, "rv-clip")
         media = (f'<a class="pj-media {reveal}{" swap" if swap else ""}" href="{url}" data-umami-event="case-{p["key"]}" aria-label="Case: {escape(p["name"])}">'
-                 f'<img src="/img/{first}.webp" alt="{escape(p["alt"])}" width="1440" height="900" loading="lazy">{swap}'
+                 + img(first, p["alt"], "(min-width:981px) 60vw, 100vw") + swap +
                  f'<span class="cur" aria-hidden="true">Zobacz case {ARROW}</span></a>')
     acts = f'<div class="acts"><a class="tl" href="{url}">Cały case{ARROW}</a>{ext_links(p, "podglad")}</div>'
     side = f'<p class="pj-side rv" style="--d:2">{p["side"]}</p>' if p.get("side") else ""
@@ -81,7 +87,7 @@ def case(p, i):
                  '<p>Nauka języków w tle Twojej pracy. 14 języków, od A1 do C2.</p></div>'
                  '<div class="phone"><img src="/img/eyelingo-phone.webp" alt="Fiszka w aplikacji Eyelingo: querer, chcieć" width="828" height="1280" loading="lazy"></div></div></div>')
     else:
-        cover = f'<div class="case-cover"><img src="/img/{p["key"]}.webp" alt="{escape(p["alt"])}" width="1440" height="900" loading="lazy"></div>'
+        cover = '<div class="case-cover">' + img(p["key"], p["alt"], "100vw") + '</div>'
     decs = "".join(f'<li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>{escape(t)}</b><span>{x}</span></div></li>' for t, x in p["dec"])
     kv = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p["kv"])
     if p.get("ey"):
@@ -93,7 +99,7 @@ def case(p, i):
         for k, label in keys:
             wins.append(f'<div class="win"><div class="win-bar"><span>{escape(label)}</span><i>przewiń</i></div>'
                         f'<div class="win-view" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana w okienku">'
-                        f'<img src="/img/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="900" loading="lazy"></div></div>')
+                        f'<img src="/img/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1200" loading="lazy" decoding="async"></div></div>')
         cap = ("Każde okienko przewija się osobno." if len(wins) > 1 else "Zrzut całej strony. Przewiń w okienku.")
         win = f'<aside class="case-win rv">{"".join(wins[:1])}<p class="win-cap">{cap}</p></aside>'
         if len(wins) > 1:
