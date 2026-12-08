@@ -48,82 +48,63 @@ def duo(cls=""):
             '<input class="duo-range" type="range" min="0" max="100" value="50" aria-label="Przesuń, żeby przejść od Kwiaciarni Małgorzata do AM Flowers"></div>')
 
 
-# ---------- strona główna: 5 realizacji ----------
-def home_card(p, i):
-    url = f'/realizacje/#{p["slug"]}'
-    lay = p["home"]
-    if p.get("duo"):
-        media = f'<div class="pj-media rv-clip">{duo()}</div>'
-    else:
-        swap = img(p["key"], "", "(min-width:981px) 55vw, 100vw", "swap-b") if p.get("swap") else ""
-        first = p.get("swap") or p["key"]
-        reveal = {"l": "rv-l", "r": "rv-r"}.get(lay, "rv-clip")
-        media = (f'<a class="pj-media {reveal}{" swap" if swap else ""}" href="{url}" data-umami-event="case-{p["key"]}" aria-label="Case: {escape(p["name"])}">'
-                 + img(first, p["alt"], "(min-width:981px) 60vw, 100vw") + swap +
-                 f'<span class="cur" aria-hidden="true">Zobacz case {ARROW}</span></a>')
-    acts = f'<div class="acts"><a class="tl" href="{url}">Cały case{ARROW}</a>{ext_links(p, "podglad")}</div>'
-    side = f'<p class="pj-side rv" style="--d:2">{p["side"]}</p>' if p.get("side") else ""
-    return (f'<article class="pj {lay}">{media}'
-            f'<div class="pj-txt rv" style="--d:1">{meta(p)}<h3>{escape(p["name"])}</h3><p>{p["teaser"]}</p>{acts}</div>{side}</article>')
+# ---------- kafel (wspólny) ----------
+def tile_img(p, sizes):
+    if p.get("ey"):
+        return ('<div class="tile-img ey"><img class="ey-logo" src="/img/eyelingo-logo.webp" alt="Eyelingo" width="900" height="209" loading="lazy">'
+                '<div class="ph"><img src="/img/eyelingo-phone.webp" alt="" width="828" height="1280" loading="lazy"></div></div>')
+    k = p.get("swap") or p["key"]
+    return f'<div class="tile-img">{img(k, p["alt"], sizes)}<span class="tile-panel">{p["tri"][2]}{ARROW}</span></div>'
+
+
+def tile(p, href, sizes, ev):
+    dot = f'<i class="dot-st{" on" if p["status"] == LIVE else ""}" aria-hidden="true"></i>'
+    return (f'<a class="tile" href="{href}" data-case="{p["slug"]}" data-umami-event="{ev}-{p["key"]}">{tile_img(p, sizes)}'
+            f'<div class="tile-cap"><b>{escape(p["short"])}</b><span>{dot}{p["kind"]} · {p["place"]}</span></div></a>')
 
 
 home = [p for p in P if p.get("home")]
-projekty_html = "\n".join(home_card(p, i) for i, p in enumerate(home))
+projekty_html = "\n".join(f'    <li>{tile(p, "/realizacje/#" + p["slug"], "(min-width:981px) 40vw, 80vw", "kafel")}</li>' for p in home)
+projekty_html += ('\n    <li><a class="tile more" href="/realizacje/" data-umami-event="kafel-wszystkie"><div class="tile-img"><span>'
+                  f'Wszystkie realizacje ({len(P)}){ARROW}</span></div><div class="tile-cap"><b>Zobacz wszystkie</b><span>z opisami</span></div></a></li>')
 
 
-# ---------- podstrona: indeks + case'y ----------
-def idx_row(p):
-    img = "/img/eyelingo-phone.webp" if p.get("ey") else f'/img/{p["key"]}.webp'
-    return (f'<li><a href="#{p["slug"]}" data-img="{img}"><b>{escape(p["name"])}</b>'
-            f'<span>{p["kind"]} · {p["place"]}</span><span>{STATUS[p["status"]]}</span>{ARROW}</a></li>')
+# ---------- podstrona: siatka + warstwa ----------
+def win(k, label, hidden=False):
+    return (f'<div class="win-view" id="w-{k}" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana"{" hidden" if hidden else ""}>'
+            f'<img src="/img/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1200" loading="lazy" decoding="async"></div>')
 
 
 def case(p, i):
-    flip = " flip" if i % 2 else ""
-    if p.get("duo"):
-        cover = duo("case-cover")
-    elif p.get("ey"):
-        cover = ('<div class="case-cover"><div class="ey-cover"><div><img class="ey-logo" src="/img/eyelingo-logo.webp" alt="Eyelingo, see the progress" width="900" height="209" loading="lazy">'
-                 '<p>Nauka języków w tle Twojej pracy. 14 języków, od A1 do C2.</p></div>'
-                 '<div class="phone"><img src="/img/eyelingo-phone.webp" alt="Fiszka w aplikacji Eyelingo: querer, chcieć" width="828" height="1280" loading="lazy"></div></div></div>')
-    else:
-        cover = '<div class="case-cover">' + img(p["key"], p["alt"], "100vw") + '</div>'
-    decs = "".join(f'<li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>{escape(t)}</b><span>{x}</span></div></li>' for t, x in p["dec"])
-    kv = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p["kv"])
     if p.get("ey"):
-        win = f'<aside class="case-win rv"><dl class="kv">{kv}</dl></aside>'
-        kvblk = ""
+        view = ('<div class="ey-cover"><div><img class="ey-logo" src="/img/eyelingo-logo.webp" alt="Eyelingo, see the progress" width="900" height="209" loading="lazy">'
+                '<p>Nauka języków w tle Twojej pracy. 14 języków, od A1 do C2.</p></div>'
+                '<div class="phone"><img src="/img/eyelingo-phone.webp" alt="Fiszka w aplikacji Eyelingo: querer, chcieć" width="828" height="1280" loading="lazy"></div></div>')
     else:
-        wins = []
         keys = [("amflowers", "AM Flowers"), ("malgorzata", "Kwiaciarnia Małgorzata")] if p.get("duo") else [(p["key"], p["short"])]
-        for k, label in keys:
-            wins.append(f'<div class="win"><div class="win-bar"><span>{escape(label)}</span><i>przewiń</i></div>'
-                        f'<div class="win-view" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana w okienku">'
-                        f'<img src="/img/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1200" loading="lazy" decoding="async"></div></div>')
-        cap = ("Każde okienko przewija się osobno." if len(wins) > 1 else "Zrzut całej strony. Przewiń w okienku.")
-        win = f'<aside class="case-win rv">{"".join(wins[:1])}<p class="win-cap">{cap}</p></aside>'
-        if len(wins) > 1:
-            win = f'<aside class="case-win rv" style="display:grid;gap:16px">{"".join(wins)}<p class="win-cap">{cap}</p></aside>'
-        kvblk = f'<dl class="kv rv">{kv}</dl>'
-    acts = ext_links(p, "podglad-case") or '<span class="tl muted">Podgląd po publikacji</span>'
-    return f'''
-<section class="case{flip}" id="{p["slug"]}" aria-labelledby="h-{p["slug"]}">
-  <div class="case-top">
-    {meta(p)}
-    <h2 class="rv" id="h-{p["slug"]}">{escape(p["name"])}</h2>
-    <div class="acts">{acts}</div>
-  </div>
-  <div class="rv-clip">{cover}</div>
-  <div class="case-body">
-    <div class="case-txt">
-      <div class="blk rv"><h3>Punkt wyjścia</h3><p>{p["start"]}</p></div>
-      <div class="blk rv"><h3>Co zrobiłem</h3><p>{p["did"]}</p></div>
-      <div class="blk rv"><h3>Decyzje, które robią różnicę</h3><ul class="dec">{decs}</ul></div>
-      {kvblk}
-    </div>
-    {win}
-  </div>
-</section>'''
+        tabs = ""
+        if len(keys) > 1:
+            tabs = '<div class="tabs" role="tablist">' + "".join(
+                f'<button type="button" role="tab" aria-selected="{"true" if j == 0 else "false"}" aria-controls="w-{k}">{escape(l)}</button>' for j, (k, l) in enumerate(keys)) + '</div>'
+        bar = escape(keys[0][1]) if len(keys) == 1 else "Cała strona"
+        view = tabs + f'<div class="win"><div class="win-bar"><span>{bar}</span><i>przewiń</i></div>' + \
+            "".join(win(k, l, j > 0) for j, (k, l) in enumerate(keys)) + '</div>'
+    labels = ("Wyzwanie", "Rozwiązanie", "Wyróżnik")
+    tri = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(labels, p["tri"]))
+    kv = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in p["kv"])
+    links = ext_links(p, "podglad-case") or '<span class="tl muted">Podgląd po publikacji</span>'
+    decs = "".join(f'<li><b>{escape(t)}.</b> {x}</li>' for t, x in p["dec"])
+    s = p["slug"]
+    return (f'\n<article class="cs-item" id="{s}" data-slug="{s}" data-meta="{escape(p["kind"])} · {escape(p["place"])}" hidden aria-labelledby="h-{s}">'
+            f'<div class="cs-view">{view}</div>'
+            f'<div class="cs-side"><div style="display:grid;gap:10px"><div class="meta">{status(p)}</div><h2 id="h-{s}">{escape(p["name"])}</h2></div>'
+            f'<dl class="tri">{tri}</dl><div class="cs-links">{links}</div>'
+            f'<button class="more-btn" type="button" aria-expanded="false" aria-controls="m-{s}">Czytaj więcej{ARROW}</button>'
+            f'<div class="more cs-more" id="m-{s}"><div>'
+            f'<div class="blk"><h3>Punkt wyjścia</h3><p>{p["start"]}</p></div>'
+            f'<div class="blk"><h3>Co zrobiłem</h3><p>{p["did"]}</p></div>'
+            f'<div class="blk"><h3>Decyzje</h3><ul>{decs}</ul></div>'
+            f'<dl class="kv">{kv}</dl></div></div></div></article>')
 
 
 def nav(home_page):
@@ -155,7 +136,7 @@ rhead = rhead.replace('href="https://mogetopomoge.pl/"', 'href="https://mogetopo
 rhead = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\g<1>Realizacje · Mogę, to pomogę.", rhead)
 rhead = re.sub(r'(<meta name="twitter:title" content=")[^"]*', r"\g<1>Realizacje · Mogę, to pomogę.", rhead)
 rhead = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\g<1>" + D, rhead)
-rbody = rd("realizacje.html").replace("<!--INDEKS-->", "\n".join(idx_row(p) for p in P))
+rbody = rd("realizacje.html").replace("<!--KAFLE-->", "\n".join(f'    <li class="rv">{tile(p, "#" + p["slug"], "(min-width:1181px) 31vw, (min-width:641px) 47vw, 92vw", "case")}</li>' for p in P))
 rbody = rbody.replace("<!--CASES-->", "\n".join(case(p, i) for i, p in enumerate(P))).replace("<!--LICZBA-->", str(len(P)))
 (root / "realizacje").mkdir(exist_ok=True)
 (root / "realizacje" / "index.html").write_text(page(rhead, rbody, False), encoding="utf-8")

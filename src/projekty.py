@@ -5,7 +5,7 @@ STATUS = {LIVE: "Działa online", PREVIEW: "Podgląd roboczy", WIP: "W przygotow
 
 P = [
   dict(
-    slug="am-flowers", key="amflowers", name="AM Flowers i Kwiaciarnia Małgorzata", short="AM Flowers i Małgorzata",
+    slug="am-flowers", tri=("Nowa marka córki nie może wyglądać na konkurencję dla mamy.", "Dwie strony połączone suwakiem i sklep z płatnością BLIK.", "Szmaragdowa kurtyna, przez którą przechodzi się do AM Flowers."), key="amflowers", name="AM Flowers i Kwiaciarnia Małgorzata", short="AM Flowers i Małgorzata",
     kind="Kwiaciarnia, sklep", place="Oława", status=PREVIEW,
     links=[("AM Flowers", "https://fabianadrianw.github.io/AM_flowers/"), ("Kwiaciarnia Małgorzata", "https://fabianadrianw.github.io/Malgorzata_tests/")],
     duo=True, home="full",
@@ -23,7 +23,7 @@ P = [
     kv=[("Zakres", "strategia, brand book, 2 strony, sklep"), ("Płatności", "BLIK, karta, Przelewy24"), ("Hosting", "Cloudflare Pages"), ("Etap", "czeka na domeny")],
   ),
   dict(
-    slug="nasza-tattoo", key="tattoo", name="NASZA Tattoo Shop", short="NASZA Tattoo Shop",
+    slug="nasza-tattoo", tri=("Klient szuka konkretnego artysty, nie studia.", "Profil każdego z 10 artystów i galeria z filtrami.", "Studio samo dodaje prace w prostym panelu."), key="tattoo", name="NASZA Tattoo Shop", short="NASZA Tattoo Shop",
     kind="Studio tatuażu", place="Wrocław", status=WIP, links=[], home="l",
     alt="NASZA Tattoo Shop: galeria prac z filtrami po stylu, miejscu na ciele i artyście",
     teaser="Kamienica z wysokimi sufitami i dziesięcioro artystów. Każdy ma swoją podstronę z kolażem prac, a galerię filtrujesz po stylu albo po osobie. Studio samo dodaje zdjęcia w prostym panelu.",
@@ -37,7 +37,7 @@ P = [
     kv=[("Podstrony", "20"), ("Artyści", "10"), ("Treści", "panel do samodzielnej edycji"), ("Etap", "przed publikacją")],
   ),
   dict(
-    slug="brama-olesnicka", key="brama", name="Brama Oleśnicka", short="Brama Oleśnicka",
+    slug="brama-olesnicka", tri=("Rezerwacje, przyjęcia i catering szły tylko przez telefon.", "Strona z kartą i trzema formularzami.", "Złoty łuk bramy na powitanie."), key="brama", name="Brama Oleśnicka", short="Brama Oleśnicka",
     kind="Restauracja", place="Oleśnica", status=WIP, links=[], home="r",
     alt="Restauracja Brama Oleśnicka: pierogi, rosół i hasło Obiad jak w domu, przy Lwowskiej 31",
     teaser="Rodzinna restauracja przy Lwowskiej. Karta dań, rezerwacja stolika, przyjęcia i catering, każde na swojej podstronie. Złoty łuk bramy wita gościa raz na wizytę.",
@@ -52,7 +52,7 @@ P = [
     kv=[("Podstrony", "4"), ("Główna akcja", "rezerwacja stolika"), ("Formularze", "rezerwacja, przyjęcie, catering"), ("Etap", "czeka na dane od restauracji")],
   ),
   dict(
-    slug="eskander", key="eskander", name="Eskander, przychodnia weterynaryjna", short="Eskander",
+    slug="eskander", tri=("Klienci nie znali cen ani dopłaty nocnej.", "Cennik orientacyjny i podstrona „Nagły przypadek”.", "Po zamknięciu strona sama przechodzi w tryb nocny."), key="eskander", name="Eskander, przychodnia weterynaryjna", short="Eskander",
     kind="Weterynarz", place="Miłoszyce", status=PREVIEW,
     links=[("Eskander", "https://fabianadrianw.github.io/eskander_vet/")], home="c", swap="eskander-noc",
     alt="Eskander w trybie nocnym: numer dyżurny i objawy, przy których trzeba jechać od razu",
@@ -68,7 +68,7 @@ P = [
     kv=[("Podstrony", "7"), ("Tryby", "dzień i noc"), ("Najważniejsze", "telefon dyżurny"), ("Etap", "podgląd roboczy")],
   ),
   dict(
-    slug="polfinans", key="polfinans", name="Polfinans Grupa Partnerska", short="Polfinans",
+    slug="polfinans", tri=("Zamiast strony wisiał komunikat o przerwie technicznej.", "Brand book, dziewięć podstron i wersja angielska.", "Firmowa poczta działa bez zmian."), key="polfinans", name="Polfinans Grupa Partnerska", short="Polfinans",
     kind="Ubezpieczenia", place="Wrocław", status=LIVE,
     links=[("gppolfinans.pl", "https://www.gppolfinans.pl")], home="n",
     alt="Strona Polfinans Grupa Partnerska: nagłówek o doradztwie ubezpieczeniowym i zdjęcie domu",
@@ -83,7 +83,7 @@ P = [
     kv=[("Podstrony", "9 i wersja EN"), ("Formularz", "prosto do biura"), ("Hosting", "GitHub Pages"), ("Etap", "działa online")],
   ),
   dict(
-    slug="strelicja", key="strelicja", name="Kwiaciarnia Strelicja", short="Kwiaciarnia Strelicja",
+    slug="strelicja", tri=("Dwa kwiatomaty 24/7 i żadnej strony.", "Strona, która prowadzi do najbliższego kwiatomatu.", "Pnącze z logo rysuje się przy przewijaniu."), key="strelicja", name="Kwiaciarnia Strelicja", short="Kwiaciarnia Strelicja",
     kind="Kwiaciarnia", place="Oława", status=PREVIEW,
     links=[("Strelicja", "https://fabianadrianw.github.io/kwiaciarnia_strelicja/")],
     alt="Kwiaciarnia Strelicja: strelicja i hasło Świeże kwiaty o każdej porze",
@@ -98,7 +98,7 @@ P = [
     kv=[("Typ", "strona jednostronicowa"), ("Kwiatomaty", "2, czynne 24/7"), ("Brand book", "v1 z motywem pnącza"), ("Etap", "podgląd roboczy")],
   ),
   dict(
-    slug="pho-viet", key="phoviet", name="Phở Việt", short="Phở Việt",
+    slug="pho-viet", tri=("Goście potrzebują karty i numeru na wynos.", "Pełna karta z cenami w jednym miejscu.", "Zamówienie na wynos jednym dotknięciem."), key="phoviet", name="Phở Việt", short="Phở Việt",
     kind="Restauracja", place="Oława", status=PREVIEW,
     links=[("Phở Việt", "https://fabianadrianw.github.io/pho_viet/")],
     alt="Phở Việt: wok w ogniu i hasło Żar woka, aromat prawdziwego Pho",
@@ -112,7 +112,7 @@ P = [
     kv=[("Typ", "strona jednostronicowa"), ("Najważniejsze", "karta i telefon"), ("Etap", "podgląd roboczy")],
   ),
   dict(
-    slug="alan", key="alan", name="Alan, fotografia", short="Alan, fotografia",
+    slug="alan", tri=("Zdjęcia ginęły między postami na Instagramie.", "Portfolio ułożone w serie zdjęć.", "Pierwszy ekran wygląda jak kadr w celowniku."), key="alan", name="Alan, fotografia", short="Alan, fotografia",
     kind="Fotograf, portfolio", place="Wrocław", status=PREVIEW,
     links=[("Alan", "https://fabianadrianw.github.io/alan_website_v2/")],
     alt="Strona fotografa Alana: plakat z sylwetką z aparatem i dużym napisem Alan",
@@ -125,7 +125,7 @@ P = [
     kv=[("Typ", "portfolio"), ("Układ", "projekty jako serie"), ("Etap", "podgląd roboczy")],
   ),
   dict(
-    slug="qmala", key="qmala", name="Qmala, elektroinstalacje", short="Qmala",
+    slug="qmala", tri=("Klient ma od razu zadzwonić albo poprosić o wycenę.", "Strona z referencjami na pierwszym ekranie.", "Telefon zawsze pod ręką."), key="qmala", name="Qmala, elektroinstalacje", short="Qmala",
     kind="Elektrycy", place="Wrocław", status=LIVE,
     links=[("qmala.pl", "https://qmala.pl")],
     alt="Strona qmala.pl: instalacje elektryczne we Wrocławiu od 1978 roku",
@@ -138,7 +138,7 @@ P = [
     kv=[("Typ", "strona firmowa"), ("Akcje", "telefon i wycena"), ("Etap", "działa online")],
   ),
   dict(
-    slug="eyelingo", key="eyelingo", name="Eyelingo", short="Eyelingo",
+    slug="eyelingo", tri=("Czy słówka zostają w głowie, gdy widzisz je kątem oka?", "Aplikacja i program na komputer, 14 języków.", "Fiszki nad Twoją pracą, bez punktów i serii."), key="eyelingo", name="Eyelingo", short="Eyelingo",
     kind="Moja aplikacja", place="telefon i komputer", status=LIVE,
     links=[("eyelingo.app", "https://www.eyelingo.app")], ey=True,
     alt="",

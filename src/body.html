@@ -12,7 +12,7 @@
     </a>
     <h1 id="h1">Zrobię Twojej firmie stronę albo aplikację. <span class="free">Za darmo.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 6 160 4 296 10"/></svg></span></h1>
     <div class="hero-foot">
-      <p class="lead fade-up" style="animation-delay:.7s">Jestem Adrian z Nadolic Wielkich. <strong>Raz w miesiącu wybieram jeden projekt</strong> od firmy albo osoby z okolicy i robię go bez opłat. Strona internetowa, aplikacja, program na komputer albo automatyzacja, która oszczędzi Ci czas.</p>
+      <p class="lead fade-up" style="animation-delay:.7s"><strong>Raz w miesiącu robię jeden projekt bez opłat</strong> dla firmy albo osoby z okolic Wrocławia.</p>
       <div class="cta-row fade-up" style="animation-delay:.85s">
         <a data-umami-event="cta-hero" href="#kontakt" class="btn btn-primary mag">Opisz swój pomysł
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
@@ -45,109 +45,86 @@
 <!-- REALIZACJE -->
 <section id="realizacje" aria-labelledby="h-real">
   <div class="shead">
-    <h2 class="rv" id="h-real">Ostatnio zrobione, z bliska.</h2>
-    <p class="lead rv" style="--d:1">Kwiaciarnie, restauracje, studio tatuażu, weterynarz i agencja ubezpieczeniowa. Część stron działa już pod własnym adresem, reszta czeka, aż właściciele podepną domenę.</p>
+    <h2 class="rv" id="h-real">Ostatnio zrobione.</h2>
+    <a class="tl rv" href="/realizacje/" data-umami-event="wszystkie-realizacje">Wszystkie realizacje<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
+  <ul class="rail rv" id="rail" aria-label="Realizacje">
 <!--PROJEKTY-->
-  <a class="all rv" href="/realizacje/" data-umami-event="wszystkie-realizacje">
-    <span>Wszystkie realizacje <small><!--LICZBA--> projektów, każdy z opisem</small></span>
-    <svg class="big-arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
-  </a>
+  </ul>
+  <div class="rail-ctl rv">
+    <div class="rail-bar" aria-hidden="true"><i id="railBar"></i></div>
+    <button class="rbtn prev" type="button" id="railPrev" aria-label="Poprzednie realizacje"><svg><use href="#i-arrow"/></svg></button>
+    <button class="rbtn" type="button" id="railNext" aria-label="Następne realizacje"><svg><use href="#i-arrow"/></svg></button>
+  </div>
 </section>
 
 <!-- DLACZEGO -->
 <section id="dlaczego" aria-labelledby="h-why">
-  <div class="shead r">
-    <h2 class="rv" id="h-why">Pytasz o haczyk. Słusznie.</h2>
-    <p class="lead rv" style="--d:1">Darmowe rzeczy zwykle budzą podejrzenia, więc mówię wprost, z czego to wynika i czego oczekuję w zamian.</p>
+  <div class="shead">
+    <h2 class="rv" id="h-why">Pytasz o haczyk? Słusznie.</h2>
   </div>
-  <div class="why">
-    <div class="why-it rv">
-      <div class="ico"><svg><use href="#i-home"/></svg></div>
-      <h3>Buduję portfolio tam, gdzie mieszkam</h3>
-      <p>Wolę pokazywać prawdziwe projekty dla firm z okolicy niż wymyślone przykłady. Twoja strona to dla mnie najlepsza wizytówka.</p>
+  <div class="cards">
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-home"/></svg></span><h3>Buduję portfolio tam, gdzie mieszkam</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Wolę pokazywać prawdziwe projekty dla firm z okolicy niż wymyślone przykłady. Twoja strona to moja najlepsza wizytówka.</p></div></div>
     </div>
-    <div class="why-it rv" style="--d:1">
-      <div class="ico"><svg><use href="#i-spark"/></svg></div>
-      <h3>Pracuję z AI, więc idzie szybciej</h3>
-      <p>Żmudną część pracy wykonuje za mnie sztuczna inteligencja. To, co kiedyś zajmowało tygodnie, zamykam szybciej, a zaoszczędzony czas mogę komuś oddać.</p>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-spark"/></svg></span><h3>Pracuję z AI, więc idzie szybciej</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Żmudną część pracy robi sztuczna inteligencja. Zaoszczędzony czas mogę komuś oddać.</p></div></div>
     </div>
-    <div class="why-it rv" style="--d:2">
-      <div class="ico"><svg><use href="#i-star"/></svg></div>
-      <h3>W zamian proszę o trzy drobiazgi</h3>
-      <ul class="asks">
-        <li>Kilka zdań opinii na tę stronę albo na LinkedIn.</li>
-        <li>Mały podpis z linkiem do mnie w stopce Twojej strony.</li>
-        <li>Polecenie znajomej firmie, jeśli będziesz zadowolony.</li>
-      </ul>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-star"/></svg></span><h3>W zamian: trzy drobiazgi</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Kilka zdań opinii, mały podpis z linkiem w stopce Twojej strony i polecenie, jeśli będziesz zadowolony. Płatną usługę z zewnątrz, np. domenę, opłacasz bezpośrednio u dostawcy, a mówię o niej przed startem.</p></div></div>
     </div>
   </div>
-  <p class="note rv"><svg><use href="#i-info"/></svg><span>Jeśli projekt wymaga płatnej usługi z zewnątrz, na przykład domeny, mówię o tym przed startem. Płacisz wtedy bezpośrednio dostawcy, nie mnie.</span></p>
 </section>
 
 <!-- USŁUGI -->
 <section id="uslugi" aria-labelledby="h-svc">
-  <div class="shead c">
-    <h2 class="rv" id="h-svc">Coś cyfrowego, co ułatwi Ci pracę.</h2>
+  <div class="shead">
+    <h2 class="rv" id="h-svc">Co mogę zrobić.</h2>
   </div>
-  <ul class="svc">
-    <li class="rv">
-      <h3><svg><use href="#i-globe"/></svg>Strona internetowa</h3>
-      <p>Wizytówka firmy, strona jednej usługi albo menu lokalu. Dobrze wygląda na telefonie i da się ją znaleźć w Google.</p>
-      <div class="ex"><span>wizytówka</span><span>galeria</span><span>cennik</span><span>menu</span><span>sklep</span></div>
-      <a class="go stretch" href="#kontakt" aria-label="Zgłoś stronę internetową"><svg><use href="#i-arrow"/></svg></a>
-    </li>
-    <li class="rv">
-      <h3><svg><use href="#i-app"/></svg>Aplikacja w przeglądarce</h3>
-      <p>Działa bez instalowania. Klient otwiera link i gotowe.</p>
-      <div class="ex"><span>rezerwacje</span><span>kalkulator wyceny</span><span>panel dla klienta</span></div>
-      <a class="go stretch" href="#kontakt" aria-label="Zgłoś aplikację"><svg><use href="#i-arrow"/></svg></a>
-    </li>
-    <li class="rv">
-      <h3><svg><use href="#i-desk"/></svg>Program na komputer</h3>
-      <p>Narzędzie do jednej konkretnej pracy w biurze albo warsztacie.</p>
-      <div class="ex"><span>oferty</span><span>ewidencja</span></div>
-      <a class="go stretch" href="#kontakt" aria-label="Zgłoś program na komputer"><svg><use href="#i-arrow"/></svg></a>
-    </li>
-    <li class="rv">
-      <h3><svg><use href="#i-flow"/></svg>Automatyzacja</h3>
-      <p>Powtarzalne rzeczy robią się same. Zgłoszenie z formularza trafia do arkusza, a klient od razu dostaje odpowiedź.</p>
-      <div class="ex"><span>formularze</span><span>arkusze</span><span>maile</span></div>
-      <a class="go stretch" href="#kontakt" aria-label="Zgłoś automatyzację"><svg><use href="#i-arrow"/></svg></a>
-    </li>
-    <li class="hi rv">
-      <h3>Nie wiesz, czego potrzebujesz?</h3>
-      <p style="color:var(--fg);opacity:.8">Opisz, co Ci przeszkadza w pracy. Rozwiązanie wymyślimy razem.</p>
-      <span></span>
-      <a class="go stretch" href="#kontakt" aria-label="Opisz problem"><svg><use href="#i-arrow"/></svg></a>
-    </li>
-  </ul>
+  <div class="cards five">
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-globe"/></svg></span><h3>Strona internetowa</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Wizytówka, menu lokalu albo sklep. Dobrze wygląda na telefonie i da się ją znaleźć w Google.</p><div class="ex"><span>wizytówka</span><span>menu</span><span>sklep</span></div></div></div>
+    </div>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-app"/></svg></span><h3>Aplikacja w przeglądarce</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Działa bez instalowania. Klient otwiera link i gotowe.</p><div class="ex"><span>rezerwacje</span><span>wycena</span></div></div></div>
+    </div>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-desk"/></svg></span><h3>Program na komputer</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Narzędzie do jednej konkretnej pracy w biurze albo warsztacie.</p><div class="ex"><span>oferty</span><span>ewidencja</span></div></div></div>
+    </div>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-flow"/></svg></span><h3>Automatyzacja</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Zgłoszenie z formularza samo trafia do arkusza, a klient od razu dostaje odpowiedź.</p><div class="ex"><span>formularze</span><span>maile</span></div></div></div>
+    </div>
+    <div class="rev rv hi">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="ico"><svg><use href="#i-chat"/></svg></span><h3>Nie wiesz, czego potrzebujesz?</h3><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Opisz, co Ci przeszkadza w pracy. Rozwiązanie wymyślimy razem.</p><p style="margin-top:12px"><a class="tl" href="#kontakt">Opisz problem<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- JAK -->
 <section id="jak" aria-labelledby="h-jak">
   <div class="shead">
-    <h2 class="rv" id="h-jak">Trzy kroki. Pierwszy zajmie Ci minutę.</h2>
+    <h2 class="rv" id="h-jak">Trzy kroki.</h2>
   </div>
-  <div class="steps" id="steps">
-    <div class="steps-line" aria-hidden="true"></div>
-    <div class="step rv">
-      <div class="step-n">1</div>
-      <span class="when">Ty · 1 minuta</span>
-      <h3>Piszesz kilka zdań</h3>
-      <p>Przez formularz poniżej, WhatsApp albo telefon. Nie musisz znać się na technologii, wystarczy opisać, czego potrzebujesz.</p>
+  <div class="cards">
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="step-n">1</span><span style="flex:1;display:grid;gap:2px"><span class="when">Ty · 1 minuta</span><h3>Piszesz kilka zdań</h3></span><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Przez formularz, WhatsApp albo telefon. Wystarczy opisać, czego potrzebujesz.</p></div></div>
     </div>
-    <div class="step rv" style="--d:1">
-      <div class="step-n">2</div>
-      <span class="when">Razem · ok. 15 minut</span>
-      <h3>Krótko rozmawiamy</h3>
-      <p>Przez telefon albo przy kawie w okolicy. Ustalamy, co ma powstać i na kiedy.</p>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="step-n">2</span><span style="flex:1;display:grid;gap:2px"><span class="when">Razem · 15 minut</span><h3>Krótko rozmawiamy</h3></span><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Przez telefon albo przy kawie. Ustalamy, co ma powstać i na kiedy.</p></div></div>
     </div>
-    <div class="step rv" style="--d:2">
-      <div class="step-n">3</div>
-      <span class="when">Ja · do skutku</span>
-      <h3>Dostajesz gotowy projekt</h3>
-      <p>Po drodze pokazuję postępy. Na koniec wszystko jest Twoje: pliki, dostępy i domena.</p>
+    <div class="rev rv">
+      <button class="rev-h" type="button" aria-expanded="false"><span class="step-n">3</span><span style="flex:1;display:grid;gap:2px"><span class="when">Ja · do skutku</span><h3>Dostajesz gotowy projekt</h3></span><span class="pm" aria-hidden="true"></span></button>
+      <div class="rev-b"><div><p>Po drodze pokazuję postępy. Na koniec pliki, dostępy i domena są Twoje.</p></div></div>
     </div>
   </div>
 </section>
@@ -157,14 +134,18 @@
   <figure class="about-photo rv-l" id="aboutPhoto"><img src="/img/adrian.webp" alt="Adrian Wojtasik" loading="lazy" width="882" height="882"></figure>
   <div class="about-txt">
     <h2 class="rv" id="h-about">Cześć, jestem Adrian.</h2>
-    <p class="rv" style="--d:1">Mieszkam w Nadolicach Wielkich. Z wykształcenia jestem filologiem angielskim, teraz robię magisterkę z psychologii i informatyki w WSB Merito. Od kilku lat buduję <strong>Eyelingo</strong>, własną aplikację do nauki języków, a po godzinach strony dla firm z okolicy.</p>
-    <p class="rv" style="--d:2">Pracuję z AI i tego nie ukrywam. Dzięki temu jedna osoba może zrobić to, do czego kiedyś potrzeba było małego zespołu. Psychologia przydaje się bardziej, niż się wydaje: dobra strona to taka, przy której klient nie musi się zastanawiać, gdzie kliknąć.</p>
-    <dl class="facts rv" style="--d:3">
+    <p class="rv" style="--d:1">Mieszkam w Nadolicach Wielkich. Robię strony dla firm z okolicy i rozwijam <strong>Eyelingo</strong>, własną aplikację do nauki języków.</p>
+    <dl class="facts rv" style="--d:2">
       <div><dt>Skąd</dt><dd>Nadolice Wielkie, gm. Czernica</dd></div>
       <div><dt>Dojeżdżam</dt><dd>Wschodni Wrocław i okolice</dd></div>
-      <div><dt>Języki</dt><dd>polski, angielski, hiszpański, niderlandzki</dd></div>
+      <div><dt>Języki</dt><dd>PL, EN, ES, NL</dd></div>
       <div><dt>Kontakt</dt><dd><a href="tel:+48791632675">791 632 675</a></dd></div>
     </dl>
+    <button class="more-btn rv" type="button" aria-expanded="false" aria-controls="aboutMore" style="--d:3">Więcej o mnie<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <div class="more" id="aboutMore"><div>
+      <p>Z wykształcenia jestem filologiem angielskim, teraz robię magisterkę z psychologii i informatyki w WSB Merito.</p>
+      <p>Pracuję z AI i tego nie ukrywam. Dzięki temu jedna osoba może zrobić to, do czego kiedyś potrzeba było małego zespołu. Psychologia też się przydaje: dobra strona to taka, przy której klient nie musi się zastanawiać, gdzie kliknąć.</p>
+    </div></div>
   </div>
 </section>
 
@@ -172,7 +153,6 @@
 <section class="faq" id="faq" aria-labelledby="h-faq">
   <div class="faq-head">
     <h2 class="rv" id="h-faq">Zanim napiszesz.</h2>
-    <p class="lead rv" style="--d:1">Nie ma tu odpowiedzi na Twoje pytanie? Zadzwoń, wyjaśnię w dwie minuty.</p>
   </div>
   <div class="qas">
       <div class="qa open rv">
