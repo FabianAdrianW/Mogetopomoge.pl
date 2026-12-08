@@ -4,10 +4,12 @@ Lead page Adriana Fabiana Wojtasika: darmowe strony, aplikacje, programy i autom
 
 ## Struktura
 
-- `index.html`: gotowa strona (jeden plik, bez frameworka)
-- `img/`: zdjęcia w WebP + `og.jpg` do podglądu linku
-- `src/head.html`, `src/body.html`: źródła; po edycji uruchom `python build.py`, żeby odświeżyć `index.html`
-- `netlify.toml`: konfiguracja hostingu
+- `index.html`, `realizacje/index.html`: gotowe strony (generowane, nie edytuj ręcznie)
+- `style.css`, `site.js`: wspólny wygląd i skrypt obu stron
+- `src/head.html`, `src/body.html`, `src/realizacje.html`, `src/_nav.html`, `src/_footer.html`, `src/_svg.html`: źródła
+- `src/projekty.py`: wszystkie realizacje (opisy case'ów, statusy, linki do podglądu); pole `home` wybiera 5 na stronę główną
+- `img/`: zrzuty stron (`<klucz>.webp` pierwszy ekran, `<klucz>-cala.webp` cała strona)
+- po każdej zmianie: `python build.py`
 
 ## Wdrożenie
 
