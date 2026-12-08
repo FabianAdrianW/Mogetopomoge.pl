@@ -290,6 +290,9 @@
       cur = i; var it = items[i]; it.scrollTop = 0;
       d.getElementById('csN').textContent = String(i+1).padStart(2,'0') + ' / ' + String(items.length).padStart(2,'0');
       d.getElementById('csMeta').textContent = it.getAttribute('data-meta');
+      var bgs = cs.querySelectorAll('.cs-bg img'), on = cs.querySelector('.cs-bg img.on'), nx = bgs[0] === on ? bgs[1] : bgs[0];
+      var src = it.getAttribute('data-bg');
+      if (!on || on.getAttribute('src') !== src){ nx.src = src; nx.classList.add('on'); if (on) on.classList.remove('on'); }
       d.getElementById('csPrev').disabled = i === 0; d.getElementById('csNext').disabled = i === items.length - 1;
       if (!cs.open){ if (cs.showModal) cs.showModal(); else cs.setAttribute('open',''); root.classList.add('cs-open'); }
       var h = '#' + it.dataset.slug;
@@ -313,6 +316,10 @@
     var fromHash = function(){ var k = idx(location.hash.slice(1)); if (k >= 0) show(k, false); else close(); };
     addEventListener('popstate', fromHash);
     if (location.hash) fromHash();
+    /* znaczek „Przewiń” znika po pierwszym przewinięciu okienka */
+    cs.querySelectorAll('.win-view').forEach(function(v){
+      v.addEventListener('scroll', function(){ if (v.scrollTop > 40) v.closest('.win').classList.add('scrolled') }, {passive:true});
+    });
     /* zakładki AM Flowers / Małgorzata: każde okienko ma swój scroll */
     cs.querySelectorAll('.tabs').forEach(function(t){
       var bs = t.querySelectorAll('button');

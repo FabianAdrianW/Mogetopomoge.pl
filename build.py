@@ -87,7 +87,7 @@ def case(p, i):
             tabs = '<div class="tabs" role="tablist">' + "".join(
                 f'<button type="button" role="tab" aria-selected="{"true" if j == 0 else "false"}" aria-controls="w-{k}">{escape(l)}</button>' for j, (k, l) in enumerate(keys)) + '</div>'
         bar = escape(keys[0][1]) if len(keys) == 1 else "Cała strona"
-        view = tabs + f'<div class="win"><div class="win-bar"><span>{bar}</span><i>przewiń</i></div>' + \
+        view = tabs + '<div class="win"><span class="hint glass" aria-hidden="true">Przewiń<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>' + \
             "".join(win(k, l, j > 0) for j, (k, l) in enumerate(keys)) + '</div>'
     labels = ("Wyzwanie", "Rozwiązanie", "Wyróżnik")
     tri = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(labels, p["tri"]))
@@ -95,9 +95,9 @@ def case(p, i):
     links = ext_links(p, "podglad-case") or '<span class="tl muted">Podgląd po publikacji</span>'
     decs = "".join(f'<li><b>{escape(t)}.</b> {x}</li>' for t, x in p["dec"])
     s = p["slug"]
-    return (f'\n<article class="cs-item" id="{s}" data-slug="{s}" data-meta="{escape(p["kind"])} · {escape(p["place"])}" hidden aria-labelledby="h-{s}">'
+    return (f'\n<article class="cs-item" id="{s}" data-slug="{s}" data-meta="{escape(p["short"])}" data-bg="/img/{"eyelingo-phone" if p.get("ey") else (p.get("swap") or p["key"])}.webp" hidden aria-labelledby="h-{s}">'
             f'<div class="cs-view">{view}</div>'
-            f'<div class="cs-side"><div style="display:grid;gap:10px"><div class="meta">{status(p)}</div><h2 id="h-{s}">{escape(p["name"])}</h2></div>'
+            f'<div class="cs-side glass"><div style="display:grid;gap:10px"><div class="meta">{status(p)}</div><h2 id="h-{s}">{escape(p["name"])}</h2></div>'
             f'<dl class="tri">{tri}</dl><div class="cs-links">{links}</div>'
             f'<button class="more-btn" type="button" aria-expanded="false" aria-controls="m-{s}">Czytaj więcej{ARROW}</button>'
             f'<div class="more cs-more" id="m-{s}"><div>'
